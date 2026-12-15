@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TokoKita - E-Commerce</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    color: #172033;
+}
+
+:root {
+    --blue: #2563eb;
+    --dark: #101c36;
+    --gray: #64748b;
+}
+
+header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.logo span {
+    color: var(--dark);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #334155;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+.cart-btn {
+    background: var(--blue);
+    color: white;
+    padding: 12px 17px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #101c36, #1d4ed8);
+    border-radius: 18px;
+    padding: 65px 50px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero small {
+    color: #93c5fd;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero p {
+    line-height: 1.8;
+    color: #dbeafe;
+}
+
+.hero-image {
+    font-size: 130px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: white;
+    color: var(--blue);
+    text-decoration: none;
+    padding: 14px 23px;
+    margin-top: 25px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* SECTION */
+
+.section-title {
+    margin: 50px 0 25px;
+}
+
+.section-title h2 {
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--gray);
+}
+
+/* SEARCH */
+
+.search-box {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+/* PRODUCTS */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.product {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+.product-img {
+    height: 210px;
+    background: #eff6ff;
+    overflow: hidden;
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 18px;
+}
+
+.category {
+    font-size: 12px;
+    color: var(--blue);
+    font-weight: bold;
+}
+
+.product-info h3 {
+    font-size: 17px;
+    margin: 12px 0;
+}
+
+.product-info p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+.price {
+    font-size: 19px;
+    font-weight: bold;
+    margin: 17px 0;
+}
+
+.add-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-btn:hover {
+    background: #1d4ed8;
+}
+
+/* LAYANAN */
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.service {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.service .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.service h3 {
+    margin-bottom: 10px;
+}
+
+.service p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ABOUT */
+
+.about {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    line-height: 1.8;
+    border: 1px solid #e2e8f0;
+}
+
+.about p {
+    color: var(--gray);
+    margin-top: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    margin-top: 60px;
+    padding: 40px 25px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+footer p {
+    color: #cbd5e1;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* CART */
+
+.cart-panel {
+    position: fixed;
+    right: -420px;
+    top: 0;
+    width: 380px;
+    max-width: 100%;
+    height: 100vh;
+    background: white;
+    z-index: 200;
+    padding: 25px;
+    box-shadow: -5px 0 25px rgba(0,0,0,.15);
+    transition: .3s;
+    overflow-y: auto;
+}
+
+.cart-panel.active {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.close-btn {
+    border: none;
+    background: #e2e8f0;
+    padding: 9px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.cart-item h4 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.cart-item p {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.quantity {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.quantity button {
+    width: 27px;
+    height: 27px;
+    border: 1px solid #cbd5e1;
+    background: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.remove-btn {
+    border: none;
+    background: none;
+    color: red;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.cart-total {
+    border-top: 2px solid #e2e8f0;
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: #16a34a;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--gray);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding: 40px 30px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .services {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero-image {
+        font-size: 80px;
+        align-self: center;
+    }
+
+    .products {
+        gap: 10px;
+    }
+
+    .product-img {
+        height: 135px;
+    }
+
+    .product-info {
+        padding: 12px;
+    }
+
+    .product-info h3 {
+        font-size: 14px;
+    }
+
+    .product-info p {
+        font-size: 12px;
+    }
+
+    .price {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <div class="navbar">
+
+        <div class="logo">
+            Toko<span>Kita</span>
+        </div>
+
+        <nav>
+            <a href="#beranda">Beranda</a>
+            <a href="#produk">Produk</a>
+            <a href="#layanan">Layanan</a>
+            <a href="#tentang">Tentang</a>
+        </nav>
+
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 Keranjang (<span id="cart-count">0</span>)
+        </button>
+
+    </div>
+</header>
+
+<main class="container">
+
+<!-- HERO -->
+
+<section class="hero" id="beranda">
+
+    <div class="hero-content">
+
+        <small>SELAMAT DATANG DI TOKOKITA</small>
+
+        <h1>
+            Belanja Produk Kreatif dan Teknologi
+        </h1>
+
+        <p>
+            Temukan berbagai produk unggulan kami.
+            Mulai dari mesin pencacah rumput, hiasan dinding besi,
+            kaos sablon DTF, hingga poster digital printing.
+            Kualitas dan pelayanan menjadi prioritas kami.
+        </p>
+
+        <a href="#produk" class="hero-btn">
+            Jelajahi Produk →
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+        🛍️
+    </div>
+
+</section>
+
+<!-- PRODUK -->
+
+<section id="produk">
+
+    <div class="section-title">
+        <h2>Katalog Produk TokoKita</h2>
+        <p>Empat produk unggulan dari usaha kami.</p>
+    </div>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="search"
+            placeholder="Cari produk di sini..."
+            oninput="renderProducts()"
+        >
+    </div>
+
+    <div class="products" id="product-list"></div>
+
+</section>
+
+<!-- LAYANAN -->
+
+<section id="layanan">
+
+    <div class="section-title">
+        <h2>Layanan Kami</h2>
+        <p>Memberikan solusi kreatif dan teknologi.</p>
+    </div>
+
+    <div class="services">
+
+        <div class="service">
+            <div class="icon">🖨️</div>
+            <h3>Digital Printing</h3>
+            <p>
+                Melayani pembuatan poster, kaos sablon,
+                brosur, dan berbagai kebutuhan percetakan.
+            </p>
+        </div>
+
+        <div class="service">
+            <div class="icon">📱</div>
+            <h3>Digital Marketing</h3>
+            <p>
+                Membantu promosi usaha melalui desain
+                konten dan media sosial.
+            </p>
+        </div>
+
+        <div class="service">
+            <div class="icon">🌱</div>
+            <h3>Teknologi Pertanian</h3>
+            <p>
+                Menyediakan mesin pencacah rumput
+                untuk membantu kebutuhan peternakan.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TENTANG -->
+
+<section id="tentang">
+
+    <div class="section-title">
+        <h2>Tentang Kami</h2>
+    </div>
+
+    <div class="about">
+
+        <h3>TokoKita - Kreativitas dan Teknologi</h3>
+
+        <p>
+            TokoKita merupakan website e-commerce
+            yang dikembangkan sebagai media pemasaran
+            produk kreatif dan teknologi.
+        </p>
+
+        <p>
+            Kami menawarkan empat produk utama,
+            yaitu mesin pencacah rumput, hiasan dinding besi,
+            kaos sablon DTF, dan poster digital printing.
+        </p>
+
+        <p>
+            Berlokasi di wilayah Majenang dan sekitarnya,
+            TokoKita berkomitmen memberikan produk berkualitas,
+            pelayanan yang baik, dan kemudahan berbelanja.
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <h2>TokoKita</h2>
+            <p>Kreativitas, Inovasi, dan Teknologi.</p>
+        </div>
+
+        <div>
+            <h3>Produk Kami</h3>
+            <p>Mesin Pencacah Rumput</p>
+            <p>Hiasan Dinding Besi</p>
+            <p>Kaos Sablon DTF</p>
+            <p>Poster Digital Printing</p>
+        </div>
+
+        <div>
+            <h3>Lokasi</h3>
+            <p>Majenang, Cilacap</p>
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- KERANJANG -->
+
+<div class="cart-panel" id="cart-panel">
+
+    <div class="cart-header">
+        <h2>Keranjang</h2>
+        <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-total">
+
+        <div class="total-row">
+            <span>Total</span>
+            <span id="cart-total">Rp0</span>
+        </div>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Pesan via WhatsApp
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+// DATA EMPAT PRODUK
+
+const products = [
+
+    {
+        id: 1,
+        name: "Mesin Pencacah Rumput",
+        category: "Teknologi Pertanian",
+        description: "Mesin untuk membantu mencacah rumput sebagai pakan ternak.",
+        price: 2500000,
+        image: "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=600"
+    },
+
+    {
+        id: 2,
+        name: "Hiasan Dinding Besi",
+        category: "Kerajinan Besi",
+        description: "Hiasan dinding berbahan besi dengan desain dekoratif.",
+        price: 120000,
+        image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600"
+    },
+
+    {
+        id: 3,
+        name: "Kaos Sablon DTF",
+        category: "Digital Printing",
+        description: "Kaos custom dengan desain sablon sesuai keinginan.",
+        price: 85000,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
+    },
+
+    {
+        id: 4,
+        name: "Poster Digital Printing",
+        category: "Digital Printing",
+        description: "Poster cetak berkualitas untuk promosi dan dekorasi.",
+        price: 25000,
+        image: "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=600"
+    }
+
+];
+
+let cart = [];
+
+// FORMAT RUPIAH
+
+function rupiah(number) {
+    return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+    }).format(number);
+}
+
+// MENAMPILKAN PRODUK
+
+function renderProducts() {
+
+    const list = document.getElementById("product-list");
+
+    const search = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+    const filtered = products.filter(product =>
+        product.name.toLowerCase().includes(search) ||
+        product.category.toLowerCase().includes(search)
+    );
+
+    if (filtered.length === 0) {
+        list.innerHTML = "<p>Produk tidak ditemukan.</p>";
+        return;
+    }
+
+    list.innerHTML = filtered.map(product => `
+
+        <div class="product">
+
+            <div class="product-img">
+
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    onerror="this.style.display='none';this.parentElement.innerHTML='🛍️'"
+                >
+
+            </div>
+
+            <div class="product-info">
+
+                <span class="category">
+                    ${product.category}
+                </span>
+
+                <h3>${product.name}</h3>
+
+                <p>${product.description}</p>
+
+                <div class="price">
+                    ${rupiah(product.price)}
+                </div>
+
+                <button
+                    class="add-btn"
+                    onclick="addToCart(${product.id})"
+                >
+                    + Tambah Keranjang
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+}
+
+// TAMBAH KE KERANJANG
+
+function addToCart(id) {
+
+    const product = products.find(item => item.id === id);
+
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            ...product,
+            quantity: 1
+        });
+    }
+
+    renderCart();
+
+    alert(product.name + " berhasil ditambahkan!");
+
+}
+
+// MENGUBAH JUMLAH PRODUK
+
+function changeQuantity(id, amount) {
+
+    const item = cart.find(product => product.id === id);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(product => product.id !== id);
+    }
+
+    renderCart();
+
+}
+
+// MENGHAPUS PRODUK
+
+function removeItem(id) {
+
+    cart = cart.filter(item => item.id !== id);
+
+    renderCart();
+
+}
+
+// MENAMPILKAN KERANJANG
+
+function renderCart() {
+
+    const items = document.getElementById("cart-items");
+
+    const count = document.getElementById("cart-count");
+
+    const totalElement = document.getElementById("cart-total");
+
+    const totalQuantity = cart.reduce(
+        (sum, item) => sum + item.quantity, 0
+    );
+
+    const totalPrice = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    count.textContent = totalQuantity;
+
+    totalElement.textContent = rupiah(totalPrice);
+
+    if (cart.length === 0) {
+
+        items.innerHTML = `
+            <div class="empty">
+                <h3>Keranjang Kosong</h3>
+                <p>Silakan pilih produk terlebih dahulu.</p>
+            </div>
+        `;
+
+        return;
+
+    }
+
+    items.innerHTML = cart.map(item => `
+
+        <div class="cart-item">
+
+            <div>
+
+                <h4>${item.name}</h4>
+
+                <p>${rupiah(item.price)}</p>
+
+                <div class="quantity">
+
+                    <button onclick="changeQuantity(${item.id}, -1)">
+                        -
+                    </button>
+
+                    <span>${item.quantity}</span>
+
+                    <button onclick="changeQuantity(${item.id}, 1)">
+                        +
+                    </button>
+
+                </div>
+
+                <button
+                    class="remove-btn"
+                    onclick="removeItem(${item.id})"
+                >
+                    Hapus
+                </button>
+
+            </div>
+
+            <strong>
+                ${rupiah(item.price * item.quantity)}
+            </strong>
+
+        </div>
+
+    `).join("");
+
+}
+
+// BUKA TUTUP KERANJANG
+
+function toggleCart() {
+
+    document
+        .getElementById("cart-panel")
+        .classList.toggle("active");
+
+}
+
+// CHECKOUT WHATSAPP
+
+function checkout() {
+
+    if (cart.length === 0) {
+
+        alert("Keranjang masih kosong!");
+
+        return;
+
+    }
+
+    // GANTI DENGAN NOMOR WHATSAPP TOKO
+
+    const phone = "6281234567890";
+
+    let message = "Halo TokoKita, saya ingin memesan:%0A%0A";
+
+    cart.forEach(item => {
+
+        message +=
+            "- " + item.name +
+            " (" + item.quantity + "x)" +
+            " = " + rupiah(item.price * item.quantity) +
+            "%0A";
+
+    });
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    message += "%0ATotal Pesanan: " + rupiah(total);
+
+    message += "%0A%0AMohon informasi pemesanan selanjutnya.";
+
+    const url =
+        "https://wa.me/" + phone + "?text=" + encodeURIComponent(
+            message.replaceAll("%0A", "\n")
+        );
+
+    window.open(url, "_blank");
+
+}
+
+// JALANKAN WEBSITE
+
+renderProducts();
+
+renderCart();
+
+</script>
+
+</body>
+</html>
